@@ -15,7 +15,7 @@ function getSliderMinMax( context ) {
 	return { min, max };
 }
 
-store( NAMESPACE, {
+const { actions } = store( NAMESPACE, {
 	state: {
 		get getSliderValue() {
 			const context = getContext();
@@ -34,6 +34,8 @@ store( NAMESPACE, {
 		onSliderChange( event ) {
 			const context = getContext();
 			context.fieldValue = event.target.value;
+			// Conditional logic and validation read the form's field registry, not `fieldValue`.
+			actions.updateField( context.fieldId, event.target.value );
 		},
 	},
 } );

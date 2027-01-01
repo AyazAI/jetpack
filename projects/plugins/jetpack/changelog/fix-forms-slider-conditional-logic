@@ -1,0 +1,4 @@
+Significance: patch
+Type: bugfix
+
+Forms: Show and hide fields that depend on a slider as the visitor moves it, so the form can be submitted.
