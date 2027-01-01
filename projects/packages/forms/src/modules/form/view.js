@@ -176,6 +176,8 @@ const registerField = (
 			step: context?.step ? context.step : 1,
 			isOtherSelected,
 			otherLabel,
+			// The chosen "Other" option without the visitor's text, which is what rules compare against.
+			conditionValue: null,
 		};
 	}
 };
@@ -570,6 +572,7 @@ const { state, actions } = store( NAMESPACE, {
 				if ( value !== otherLabel ) {
 					field.isOtherSelected = false;
 					field.otherLabel = null;
+					field.conditionValue = null;
 
 					const fieldset = event.target.closest( 'fieldset' );
 					const otherTextInput = fieldset?.querySelector( 'input[name$="-other-text"]' );
@@ -596,6 +599,7 @@ const { state, actions } = store( NAMESPACE, {
 
 			field.isOtherSelected = true;
 			field.otherLabel = otherLabel;
+			field.conditionValue = otherLabel;
 
 			const fieldset = event.target.closest( 'fieldset' );
 			const otherTextInput = fieldset?.querySelector( 'input[name$="-other-text"]' );
@@ -619,6 +623,7 @@ const { state, actions } = store( NAMESPACE, {
 			}
 
 			const otherLabel = field.otherLabel || 'Other';
+			field.conditionValue = otherLabel;
 			actions.updateField( fieldId, buildOtherValue( otherLabel, event.target.value ) );
 		},
 

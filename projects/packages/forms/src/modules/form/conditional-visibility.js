@@ -51,7 +51,7 @@ export const resolveFormVisibility = context => {
 	const fields = context.fields || {};
 	const values = {};
 	for ( const id in fields ) {
-		values[ id ] = fields[ id ]?.value;
+		values[ id ] = fields[ id ]?.conditionValue ?? fields[ id ]?.value;
 	}
 
 	const formKey = context.formHash || 'default';

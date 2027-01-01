@@ -1,0 +1,4 @@
+Significance: patch
+Type: bugfix
+
+Forms: Keep fields that depend on the "Other" option visible while the visitor types their own answer, so the form can be submitted.

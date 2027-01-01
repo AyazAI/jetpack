@@ -263,4 +263,45 @@ describe( 'Form field registry', () => {
 			);
 		} );
 	} );
+
+	test( 'conditions read the chosen "Other" option, not the text typed with it', () => {
+		context = makeContext( {
+			formHash: 'other',
+			fieldType: 'radio',
+			conditionalLogic: {
+				types: { 'field-1': 'radio', details: 'text' },
+				logic: {
+					details: {
+						enabled: true,
+						action: 'show',
+						groups: [ { rules: [ { field: 'field-1', operator: 'is', value: 'Other' } ] } ],
+					},
+				},
+			},
+		} );
+		const fieldset = document.createElement( 'fieldset' );
+		fieldset.innerHTML =
+			'<input type="radio" value="Red"><input type="radio" value="Other" checked><input name="field-1-other-text">';
+		const [ red, other, text ] = fieldset.children;
+		const isDetailsHidden = () => {
+			const radioContext = context;
+			context = { ...radioContext, fieldId: 'details' };
+			const hidden = storeConfig.state.isFieldHidden;
+			context = radioContext;
+			return hidden;
+		};
+		registerCurrentField();
+		expect( isDetailsHidden() ).toBe( true );
+
+		storeConfig.actions.onOtherRadioChange( { target: other } );
+		text.value = 'Green';
+		storeConfig.actions.onOtherTextInput( { target: text } );
+
+		expect( field().value ).toBe( 'Other: Green' );
+		expect( isDetailsHidden() ).toBe( false );
+
+		storeConfig.actions.onFieldChange( { target: red } );
+
+		expect( isDetailsHidden() ).toBe( true );
+	} );
 } );
